@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Naomi 💖</title>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        width: 420px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #ff2e63;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .yes {
+        background: #ff2e63;
+        color: white;
+        margin-right: 10px;
+    }
+
+    .no {
+        background: #bdbdbd;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>💖 Naomi 💖</h1>
+    <p>
+        Desde que llegaste, todo es más bonito.<br>
+        ¿Te gustaría ser mi San Valentín este 14 de febrero? 💌
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="accept()">Sí 💕</button>
+        <button class="no" id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 250;
+        const y = Math.random() * 120;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function accept() {
+        document.getElementById("card").innerHTML = `
+            <h1>💘 Naomi dijo que SÍ 💘</h1>
+            <p>
+                Prometo hacer de este 14 de febrero<br>
+                un día inolvidable ❤️
+            </p>
+            <h2>✨ Feliz San Valentín ✨</h2>
+        `;
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
